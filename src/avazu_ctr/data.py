@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 import torch
 
-from torch.utils.data import Dataset, DataLoader
+from torch.utils.data import Dataset
 from sklearn.model_selection import train_test_split
 
 
@@ -104,59 +104,6 @@ class AvazuFMDataset(Dataset):
             self.y[idx]
         )
 #接下来写一个prepare_fm_data(),负责整个dataloader
-def prepare_fm_data(data_path,nrows,batch_size):
-    df = pd.read_csv(data_path, compression= "gzip",nrows=nrows)
-    #只取我们真正需要的列
-    df = df[CAT_COLS+[TARGET]].copy()
-    #处理类别特征
-    df[CAT_COLS] = df[CAT_COLS].fillna("missing")
-    #处理字段
-    df[CAT_COLS] = df[CAT_COLS].astype(str)
-    ##划分训练集和验证集
-    train_df, valid_df = train_test_split(
-        df,
-        test_size=0.2,
-        random_state=42,
-        stratify = df[TARGET]
-        )
-    #重置索引
-    train_df = train_df.reset_index(drop=True)
-    valid_df = valid_df.reset_index(drop=True)
-    #建立feature map
-    feature_maps, num_features = (
-        build_feature_maps(
-        train_df,
-        CAT_COLS,
-        UNK_TOKEN
-        )
-        )
-    #创建Dataset
-    train_dataset = AvazuFMDataset(
-        train_df,
-        feature_maps,
-        CAT_COLS,
-        TARGET,
-        UNK_TOKEN
-    )
-    val_dataset = AvazuFMDataset(
-        valid_df,
-        feature_maps,
-        CAT_COLS,
-        TARGET,
-        UNK_TOKEN
-    )
-    #创建Dataloader
-    train_loader = DataLoader(
-        train_dataset,
-        batch_size=batch_size,
-        shuffle=True)
-    val_loader = DataLoader(
-        val_dataset,
-        batch_size=batch_size,
-        shuffle=False
-    )
-    #最后返回所有东西
-    return(train_loader,val_loader,num_features)
 def load_fixed_split(
     data_path,
     max_train_size,
@@ -196,3 +143,40 @@ def load_fixed_split(
     val_df = val_df.reset_index(drop=True)
 
     return train_pool, val_df
+def load_data(
+    data_path,
+    train_size,
+    val_size,
+    seed,
+):
+    total_rows = train_size + val_size
+    frame = pd.read_csv(
+        data_path,
+        nrows=total_rows,
+        usecols=CAT_COLS + [TARGET],
+    )
+
+    if len(frame) < total_rows:
+        raise ValueError(
+            f"Need {total_rows:,} rows, "
+            f"but data has only {len(frame):,}"
+        )
+
+    frame[CAT_COLS] = (
+        frame[CAT_COLS]
+        .fillna("missing")
+        .astype(str)
+    )
+
+    train_df, val_df = train_test_split(
+        frame,
+        train_size=train_size,
+        test_size=val_size,
+        random_state=seed,
+        stratify=frame[TARGET],
+    )
+
+    return (
+        train_df.reset_index(drop=True),
+        val_df.reset_index(drop=True),
+    )

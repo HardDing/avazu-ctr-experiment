@@ -15,27 +15,14 @@ import sklearn
 import torch
 import torch.nn as nn
 from sklearn.metrics import log_loss, roc_auc_score
-from sklearn.model_selection import train_test_split
 from torch.utils.data import DataLoader
 
 from avazu_ctr.models import DeepFM
 from avazu_ctr.models import DCNV2
-from avazu_ctr.data import CAT_COLS, TARGET
+from avazu_ctr.data import CAT_COLS, TARGET, load_data
 from avazu_ctr.models import FM
 from avazu_ctr.models import WideDeep
 from avazu_ctr.training import make_loaders, set_seed, train_model
-
-
-def load_data(data_path, train_size, val_size, seed):
-    total_rows = train_size + val_size
-    frame = pd.read_csv(data_path, nrows=total_rows, usecols=CAT_COLS + [TARGET])
-    if len(frame) < total_rows:
-        raise ValueError(f"Need {total_rows:,} rows, but data has only {len(frame):,}")
-    frame[CAT_COLS] = frame[CAT_COLS].fillna("missing").astype(str)
-    train_df, val_df = train_test_split(
-        frame, train_size=train_size, test_size=val_size, random_state=seed, stratify=frame[TARGET]
-    )
-    return train_df.reset_index(drop=True), val_df.reset_index(drop=True)
 
 
 def write_svg(results, path):
