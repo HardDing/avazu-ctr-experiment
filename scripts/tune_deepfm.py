@@ -7,10 +7,10 @@ from pathlib import Path
 import pandas as pd
 import torch
 
-from ctr_experiment import make_loaders, set_seed, train_model
-from deepfm_model import DeepFM
-from fm_dataset import CAT_COLS, TARGET
-from scale_experiment import load_fixed_split
+from avazu_ctr.training import make_loaders, set_seed, train_model
+from avazu_ctr.models import DeepFM
+from avazu_ctr.data import CAT_COLS, TARGET
+from avazu_ctr.data import load_fixed_split
 
 
 CONFIGS = [
@@ -22,7 +22,7 @@ CONFIGS = [
 
 
 def main():
-    project = Path(__file__).resolve().parent
+    project = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description="DeepFM capacity tuning on one fixed split")
     parser.add_argument("--data-path", type=Path, default=project / "train" / "train.csv")
     parser.add_argument("--output-dir", type=Path, default=project / "results" / "deepfm_tuning_100k_20261026")

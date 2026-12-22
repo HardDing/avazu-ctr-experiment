@@ -9,10 +9,10 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-from ctr_experiment import set_seed, train_model
-from fm_dataset import AvazuFMDataset, CAT_COLS, TARGET, UNK_TOKEN, build_feature_maps
-from scale_experiment import load_fixed_split
-from wide_deep_model import WideDeep
+from avazu_ctr.training import set_seed, train_model
+from avazu_ctr.data import AvazuFMDataset, CAT_COLS, TARGET, UNK_TOKEN, build_feature_maps
+from avazu_ctr.data import load_fixed_split
+from avazu_ctr.models import WideDeep
 
 
 # Pre-registered before running the experiment. The order defines the 1/3/5
@@ -119,7 +119,7 @@ def write_ablation_svg(rows, path):
 
 
 def main():
-    project = Path(__file__).resolve().parent
+    project = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(
         description="Wide-only hand-crafted cross feature ablation"
     )

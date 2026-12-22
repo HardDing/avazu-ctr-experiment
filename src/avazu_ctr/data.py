@@ -157,3 +157,42 @@ def prepare_fm_data(data_path,nrows,batch_size):
     )
     #最后返回所有东西
     return(train_loader,val_loader,num_features)
+def load_fixed_split(
+    data_path,
+    max_train_size,
+    val_size,
+    seed,
+):
+    total = max_train_size + val_size
+    frame = pd.read_csv(
+        data_path,
+        nrows=total,
+        usecols=CAT_COLS + [TARGET],
+    )
+
+    if len(frame) < total:
+        raise ValueError(
+            f"Need {total:,} rows, found {len(frame):,}"
+        )
+
+    frame[CAT_COLS] = (
+        frame[CAT_COLS]
+        .fillna("missing")
+        .astype(str)
+    )
+
+    train_pool, val_df = train_test_split(
+        frame,
+        test_size=val_size,
+        random_state=seed,
+        stratify=frame[TARGET],
+    )
+
+    train_pool = (
+        train_pool
+        .sample(frac=1.0, random_state=seed)
+        .reset_index(drop=True)
+    )
+    val_df = val_df.reset_index(drop=True)
+
+    return train_pool, val_df

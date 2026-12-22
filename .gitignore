@@ -30,3 +30,8 @@ results/smoke*/
 
 #Local training logs may contain absolute paths
 results/**/training.log
+
+# Python packaging artifacts
+*.egg-info/
+build/
+dist/
