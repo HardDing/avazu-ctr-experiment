@@ -9,25 +9,12 @@ import pandas as pd
 import torch
 from sklearn.model_selection import train_test_split
 
-from ctr_experiment import make_loaders, set_seed, train_model
-from deepfm_model import DeepFM
-from dcn_v2_model import DCNV2
-from fm_dataset import CAT_COLS, TARGET
-from fm_new_model import FM
-from wide_deep_model import WideDeep
-
-
-def load_fixed_split(data_path, max_train_size, val_size, seed):
-    total = max_train_size + val_size
-    frame = pd.read_csv(data_path, nrows=total, usecols=CAT_COLS + [TARGET])
-    if len(frame) < total:
-        raise ValueError(f"Need {total:,} rows, found {len(frame):,}")
-    frame[CAT_COLS] = frame[CAT_COLS].fillna("missing").astype(str)
-    train_pool, val_df = train_test_split(
-        frame, test_size=val_size, random_state=seed, stratify=frame[TARGET]
-    )
-    train_pool = train_pool.sample(frac=1.0, random_state=seed).reset_index(drop=True)
-    return train_pool, val_df.reset_index(drop=True)
+from avazu_ctr.training import make_loaders, set_seed, train_model
+from avazu_ctr.models import DeepFM
+from avazu_ctr.models import DCNV2
+from avazu_ctr.data import CAT_COLS, TARGET, load_fixed_split
+from avazu_ctr.models import FM
+from avazu_ctr.models import WideDeep
 
 
 def svg_line(rows, path):
@@ -73,7 +60,7 @@ def args_for_training(base, output_dir, num_features):
 
 
 def main():
-    project = Path(__file__).resolve().parent
+    project = Path(__file__).resolve().parents[1]
     parser = argparse.ArgumentParser(description="Nested train-size CTR model experiment with fixed validation")
     parser.add_argument("--data-path", type=Path, default=project / "train" / "train.csv")
     parser.add_argument("--output-dir", type=Path, default=project / "results" / "scale_fixed_val_20261026")

@@ -9,11 +9,11 @@ import torch.nn as nn
 from sklearn.metrics import log_loss, roc_auc_score
 from torch.utils.data import DataLoader
 
-from ctr_experiment import evaluate
-from deepfm_model import DeepFM
-from fm_dataset import AvazuFMDataset, CAT_COLS, TARGET, UNK_TOKEN, build_feature_maps
-from fm_new_model import FM
-from wide_deep_model import WideDeep
+from avazu_ctr.training import evaluate
+from avazu_ctr.models import DeepFM
+from avazu_ctr.data import AvazuFMDataset, CAT_COLS, TARGET, UNK_TOKEN, build_feature_maps
+from avazu_ctr.models import FM
+from avazu_ctr.models import WideDeep
 
 
 class CTRSmokeTest(unittest.TestCase):

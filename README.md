@@ -1,4 +1,53 @@
-# Avazu CTR Prediction Baseline
+# Avazu CTR Prediction：FM、DeepFM、Wide & Deep 与 DCN-V2
+
+本项目基于 Avazu 广告点击数据，构建统一、可复现的 CTR 模型训练与对比框架，覆盖 FM、DeepFM、Wide & Deep 和 DCN-V2，并使用统一数据划分、Early Stopping、Checkpoint、AUC 与 LogLoss 评价流程。
+
+## 项目结构
+
+```text
+.
+├─ src/avazu_ctr/
+│  ├─ data.py               # 数据读取、编码与固定划分
+│  ├─ training.py           # 训练、评估和Early Stopping
+│  └─ models/               # FM、DeepFM、Wide & Deep、DCN-V2
+├─ scripts/
+│  ├─ run_benchmark.py      # 统一模型基准实验
+│  ├─ run_scale_experiment.py
+│  ├─ tune_deepfm.py
+│  └─ tune_wide_crosses.py
+├─ tests/                   # 端到端Smoke Test
+├─ results/                 # CSV、图表、配置和实验报告
+├─ legacy/                  # 早期LR、LightGBM和旧FM代码
+└─ pyproject.toml
+
+快速开始
+1.安装项目
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+2.准备数据
+将解压后的Avazu数据放在
+train/train.csv
+原始数据不会提交到git仓库
+3.运行测试
+.\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
+4.运行统一基准实验
+.\.venv\Scripts\python.exe scripts/run_benchmark.py --train-size 100000 --val-size 20000 --output-dir results/benchmark_100k
+5.运行固定验证集规模实验
+.\.venv\Scripts\python.exe scripts/run_scale_experiment.py --train-sizes 100000 500000 1000000 --pool-size 1000000 --val-size 200000 --output-dir results/scale_fixed_val
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## 1.项目背景
 本项目基于 Avazu 广告点击率预测数据集，构建 CTR 预估 baseline，用于理解广告排序中的点击率建模过程
@@ -158,7 +207,7 @@ Avazu原始hour字段已经包含日期和小时信息，因此拆分后的时�
 
 ## 9. FM 与 DeepFM 统一对比实验（2026-10-26）
 
-已新增 `deepfm_model.py`、统一实验入口 `ctr_experiment.py` 和端到端测试 `test_ctr_smoke.py`。两种模型共享相同数据划分、特征映射、训练配置及 AUC/LogLoss 口径。实际 100k/20k CPU 实验中，FM 的 AUC/LogLoss 为 0.777793/0.389022，DeepFM 为 0.754594/0.402941。详细配置、逐轮指标、图表、日志和局限性见 `results/fm_deepfm_100k_20261026/EXPERIMENT_REPORT.md`。
+已新增 `src/avazu_ctr/models/deepfm.py`、统一实验入口 `scripts/run_benchmark.py` 和端到端测试 `tests/test_ctr_smoke.py`。两种模型共享相同数据划分、特征映射、训练配置及 AUC/LogLoss 口径。实际 100k/20k CPU 实验中，FM 的 AUC/LogLoss 为 0.777793/0.389022，DeepFM 为 0.754594/0.402941。详细配置、逐轮指标、图表、日志和局限性见 `results/fm_deepfm_100k_20261026/EXPERIMENT_REPORT.md`。
 
 ## 10. 固定验证集数据规模实验（2026-10-26）
 
@@ -166,7 +215,7 @@ Avazu原始hour字段已经包含日期和小时信息，因此拆分后的时�
 
 ## 11. Wide & Deep 模型
 
-项目新增 `wide_deep_model.py`，并将 Wide & Deep 接入统一实验入口 `ctr_experiment.py`、固定验证集规模实验 `scale_experiment.py` 和端到端 Smoke Test。
+项目新增 `src/avazu_ctr/models/wide_deep.py`，并将 Wide & Deep 接入统一实验入口 `scripts/run_benchmark.py`、固定验证集规模实验 `scripts/run_scale_experiment.py` 和端到端 Smoke Test。
 
 当前实现由两部分组成：
 
@@ -179,13 +228,13 @@ Avazu原始hour字段已经包含日期和小时信息，因此拆分后的时�
 运行统一小规模实验：
 
 ```powershell
-..\.venv\Scripts\python.exe ctr_experiment.py --train-size 100000 --val-size 20000 --output-dir results\fm_wide_deep_deepfm_100k
+..\.venv\Scripts\python.exe scripts/run_benchmark.py --train-size 100000 --val-size 20000 --output-dir results\fm_wide_deep_deepfm_100k
 ```
 
 运行固定 200k 验证集的数据规模实验：
 
 ```powershell
-..\.venv\Scripts\python.exe scale_experiment.py --train-sizes 100000 500000 1000000 --val-size 200000 --output-dir results\scale_with_wide_deep
+..\.venv\Scripts\python.exe scripts/run_scale_experiment.py --train-sizes 100000 500000 1000000 --val-size 200000 --output-dir results\scale_with_wide_deep
 ```
 
 ### 11.1 Wide & Deep 100k 基准实验结果
@@ -231,7 +280,7 @@ Wide & Deep的AUC由0.754953提升至0.793840，与FM的AUC差距由0.006564缩�
 
 ## 12. DCN-V2 固定验证集规模实验（2026-12-11）
 
-项目新增 `dcn_v2_model.py`，实现 3 层全秩 Cross Network 与 128/64 MLP 并行的 DCN-V2，并接入统一实验入口、固定验证集规模实验及独立 Smoke Test。模型已实际验证前向传播、反向传播、Loss、AUC、LogLoss、Checkpoint 保存与加载。
+项目新增 `src/avazu_ctr/models/dcn_v2.py`，实现 3 层全秩 Cross Network 与 128/64 MLP 并行的 DCN-V2，并接入统一实验入口、固定验证集规模实验及独立 Smoke Test。模型已实际验证前向传播、反向传播、Loss、AUC、LogLoss、Checkpoint 保存与加载。
 
 固定同一份 200k 验证集和 1M 训练池，四模型真实结果如下：
 

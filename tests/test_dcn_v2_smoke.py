@@ -6,7 +6,7 @@ import numpy as np
 import torch
 from sklearn.metrics import log_loss, roc_auc_score
 
-from dcn_v2_model import DCNV2
+from avazu_ctr.models import DCNV2
 
 
 class DCNV2SmokeTest(unittest.TestCase):
