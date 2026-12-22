@@ -1,0 +1,32 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Raw data
+train/
+data/
+*.zip
+
+# Model checkpoints
+*.pt
+*.pth
+*.ckpt
+results/**/train_*/
+
+# Editors and operating systems
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+#Temporary smoke-test outputs
+results/smoke*/
+
+#Local training logs may contain absolute paths
+results/**/training.log

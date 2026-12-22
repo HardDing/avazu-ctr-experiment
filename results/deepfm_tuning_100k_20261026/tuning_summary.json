@@ -1,0 +1,76 @@
+﻿{
+  "selection_metric": "minimum validation logloss",
+  "winner": {
+    "model": "DeepFM",
+    "epoch": 2,
+    "train_loss": 0.373169030752182,
+    "val_loss": 0.3792360069179535,
+    "auc": 0.7563731335469158,
+    "logloss": 0.3792360075746279,
+    "seconds": 12.06895999982953,
+    "checkpoint": "results\\deepfm_tuning_100k_20261026\\baseline\\best_deepfm.pt",
+    "name": "baseline",
+    "embedding_dim": 16,
+    "hidden_dims": [
+      128,
+      64
+    ],
+    "dropout": 0.2
+  },
+  "train_ctr": 0.1617,
+  "val_ctr": 0.158485,
+  "num_features": 85575,
+  "device": "cpu",
+  "configs": [
+    {
+      "name": "small",
+      "embedding_dim": 8,
+      "hidden_dims": [
+        64,
+        32
+      ],
+      "dropout": 0.2
+    },
+    {
+      "name": "baseline",
+      "embedding_dim": 16,
+      "hidden_dims": [
+        128,
+        64
+      ],
+      "dropout": 0.2
+    },
+    {
+      "name": "regularized",
+      "embedding_dim": 16,
+      "hidden_dims": [
+        64,
+        32
+      ],
+      "dropout": 0.5
+    },
+    {
+      "name": "large",
+      "embedding_dim": 32,
+      "hidden_dims": [
+        256,
+        128
+      ],
+      "dropout": 0.2
+    }
+  ],
+  "args": {
+    "data_path": "train/train.csv",
+    "output_dir": "results\\deepfm_tuning_100k_20261026",
+    "train_size": 100000,
+    "pool_size": 1000000,
+    "val_size": 200000,
+    "batch_size": 2048,
+    "learning_rate": 0.001,
+    "epochs": 5,
+    "patience": 2,
+    "min_delta": 0.0001,
+    "seed": 42,
+    "overwrite": false
+  }
+}

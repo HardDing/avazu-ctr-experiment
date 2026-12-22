@@ -1,0 +1,27 @@
+﻿{
+    "data_path":  "train/train.csv",
+    "output_dir":  "results/dcn_v2_scale_fixed_val_20261211",
+    "train_sizes":  [
+                        100000,
+                        500000,
+                        1000000
+                    ],
+    "pool_size":  1000000,
+    "val_size":  200000,
+    "batch_size":  2048,
+    "embedding_dim":  16,
+    "hidden_dims":  [
+                        128,
+                        64
+                    ],
+    "num_cross_layers":  3,
+    "dropout":  0.2,
+    "learning_rate":  0.001,
+    "epochs":  5,
+    "patience":  2,
+    "min_delta":  0.0001,
+    "seed":  42,
+    "overwrite":  false,
+    "device":  "cpu",
+    "elapsed_seconds":  562.2431902999997
+}

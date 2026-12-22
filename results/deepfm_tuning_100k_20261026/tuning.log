@@ -1,0 +1,16 @@
+2026-10-26 20:56:45,229 INFO DeepFM epoch=1 train_loss=0.487225 val_loss=0.400849 auc=0.713872 logloss=0.400849
+2026-10-26 20:56:47,813 INFO DeepFM epoch=2 train_loss=0.391332 val_loss=0.382397 auc=0.751637 logloss=0.382397
+2026-10-26 20:56:50,291 INFO DeepFM epoch=3 train_loss=0.327235 val_loss=0.393789 auc=0.739597 logloss=0.393789
+2026-10-26 20:56:52,737 INFO DeepFM epoch=4 train_loss=0.199551 val_loss=0.489035 auc=0.700486 logloss=0.489035
+2026-10-26 20:56:56,679 INFO DeepFM epoch=1 train_loss=0.463623 val_loss=0.392674 auc=0.727000 logloss=0.392674
+2026-10-26 20:56:59,735 INFO DeepFM epoch=2 train_loss=0.373169 val_loss=0.379236 auc=0.756373 logloss=0.379236
+2026-10-26 20:57:02,652 INFO DeepFM epoch=3 train_loss=0.242733 val_loss=0.473581 auc=0.698595 logloss=0.473581
+2026-10-26 20:57:05,776 INFO DeepFM epoch=4 train_loss=0.154231 val_loss=0.479998 auc=0.705345 logloss=0.479998
+2026-10-26 20:57:09,511 INFO DeepFM epoch=1 train_loss=0.477938 val_loss=0.397877 auc=0.716360 logloss=0.397877
+2026-10-26 20:57:12,360 INFO DeepFM epoch=2 train_loss=0.396390 val_loss=0.380562 auc=0.753991 logloss=0.380562
+2026-10-26 20:57:15,568 INFO DeepFM epoch=3 train_loss=0.335786 val_loss=0.394358 auc=0.739841 logloss=0.394358
+2026-10-26 20:57:18,352 INFO DeepFM epoch=4 train_loss=0.207841 val_loss=0.481863 auc=0.699655 logloss=0.481863
+2026-10-26 20:57:23,414 INFO DeepFM epoch=1 train_loss=0.446214 val_loss=0.388071 auc=0.742638 logloss=0.388071
+2026-10-26 20:57:27,671 INFO DeepFM epoch=2 train_loss=0.352028 val_loss=0.400581 auc=0.733129 logloss=0.400581
+2026-10-26 20:57:31,608 INFO DeepFM epoch=3 train_loss=0.198775 val_loss=0.473577 auc=0.697293 logloss=0.473577
+2026-10-26 20:57:31,621 INFO winner=baseline auc=0.756373 logloss=0.379236
